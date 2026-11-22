@@ -1,0 +1,23 @@
+# Dependencies and Builds
+node_modules/
+dist/
+prompt-feeder-app/
+
+# Vercel
+.vercel/
+
+# Environment
+.env
+.env.*
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
