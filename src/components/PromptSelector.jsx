@@ -123,23 +123,23 @@ export function PromptSelector({
     <div className="bg-white dark:bg-[#252423] rounded-[6px] border border-[#E1E1E1] dark:border-[#383838] shadow-xs overflow-hidden flex flex-col h-full transition-all">
       
       {/* Microsoft Fluent Pivot Tab Navigation */}
-      <div className="px-4 border-b border-[#E1E1E1] dark:border-[#383838] bg-[#FAFAFA] dark:bg-[#201F1E] flex items-center justify-between">
-        <div className="flex items-center gap-1">
+      <div className="px-3 sm:px-4 border-b border-[#E1E1E1] dark:border-[#383838] bg-[#FAFAFA] dark:bg-[#201F1E] flex items-center justify-between overflow-x-auto no-scrollbar gap-2">
+        <div className="flex items-center gap-1 shrink-0">
           <button
             onClick={() => setActiveTab('paste')}
-            className={`py-3 px-3.5 text-xs font-semibold flex items-center gap-2 border-b-2 transition-all ${
+            className={`py-2.5 sm:py-3 px-2.5 sm:px-3.5 text-xs font-semibold flex items-center gap-1.5 border-b-2 transition-all shrink-0 ${
               activeTab === 'paste'
                 ? 'border-[#0078D4] text-[#0078D4] dark:text-[#2899F5]'
                 : 'border-transparent text-[#616161] dark:text-[#A19F9D] hover:text-[#242424] dark:hover:text-[#F3F2F1]'
             }`}
           >
             <FileEdit className="w-3.5 h-3.5" />
-            <span>Prompt Editor</span>
+            <span>Editor</span>
           </button>
 
           <button
             onClick={() => setActiveTab('bank')}
-            className={`py-3 px-3.5 text-xs font-semibold flex items-center gap-2 border-b-2 transition-all ${
+            className={`py-2.5 sm:py-3 px-2.5 sm:px-3.5 text-xs font-semibold flex items-center gap-1.5 border-b-2 transition-all shrink-0 ${
               activeTab === 'bank'
                 ? 'border-[#0078D4] text-[#0078D4] dark:text-[#2899F5]'
                 : 'border-transparent text-[#616161] dark:text-[#A19F9D] hover:text-[#242424] dark:hover:text-[#F3F2F1]'
@@ -151,7 +151,7 @@ export function PromptSelector({
 
           <button
             onClick={() => setActiveTab('saved')}
-            className={`py-3 px-3.5 text-xs font-semibold flex items-center gap-2 border-b-2 transition-all ${
+            className={`py-2.5 sm:py-3 px-2.5 sm:px-3.5 text-xs font-semibold flex items-center gap-1.5 border-b-2 transition-all shrink-0 ${
               activeTab === 'saved'
                 ? 'border-[#0078D4] text-[#0078D4] dark:text-[#2899F5]'
                 : 'border-transparent text-[#616161] dark:text-[#A19F9D] hover:text-[#242424] dark:hover:text-[#F3F2F1]'
@@ -163,8 +163,8 @@ export function PromptSelector({
         </div>
 
         {detectedVariables.length > 0 && activeTab === 'paste' && (
-          <span className="text-[11px] font-semibold text-[#0078D4] dark:text-[#2899F5] px-2 py-0.5 rounded bg-[#EAF4FC] dark:bg-[#1A344D]">
-            {detectedVariables.length} Placeholders Detected
+          <span className="text-[11px] font-semibold text-[#0078D4] dark:text-[#2899F5] px-2 py-0.5 rounded bg-[#EAF4FC] dark:bg-[#1A344D] shrink-0 hidden md:inline-block">
+            {detectedVariables.length} Placeholders
           </span>
         )}
       </div>

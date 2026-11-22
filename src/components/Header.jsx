@@ -1,6 +1,6 @@
 import React from 'react';
 import { 
-  LayoutGrid, Search, Bell, Settings, HelpCircle, 
+  LayoutGrid, Menu, X, Search, Bell, Settings, HelpCircle, 
   Moon, Sun, ChevronDown, Bot, Sparkles, Check
 } from 'lucide-react';
 import { AI_TOOLS } from '../utils/aiTools';
@@ -14,27 +14,40 @@ export function Header({
   onOpenSettings,
   searchQuery,
   setSearchQuery,
-  historyCount = 0
+  historyCount = 0,
+  onToggleMobileMenu,
+  isMobileMenuOpen = false
 }) {
   const currentTool = AI_TOOLS.find(t => t.id === preferredToolId) || AI_TOOLS[0];
 
   return (
-    <header className="sticky top-0 z-40 h-14 bg-[#0078D4] text-white flex items-center justify-between px-3 sm:px-4 shadow-sm select-none">
+    <header className="sticky top-0 z-40 h-14 bg-[#0078D4] text-white flex items-center justify-between px-2.5 sm:px-4 shadow-sm select-none">
       
-      {/* Left: App Launcher & Brand */}
-      <div className="flex items-center gap-3">
-        {/* App Launcher */}
+      {/* Left: Hamburger / App Launcher & Brand */}
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        
+        {/* Mobile Hamburger / Desktop App Launcher */}
         <button
-          className="p-1.5 rounded hover:bg-white/10 active:bg-white/20 transition-colors"
-          title="App Launcher"
-          aria-label="App Launcher"
+          onClick={onToggleMobileMenu}
+          className="p-1.5 rounded hover:bg-white/10 active:bg-white/20 transition-colors flex items-center justify-center"
+          title={isMobileMenuOpen ? "Close Menu" : "Open Navigation Menu"}
+          aria-label="Navigation Menu"
         >
-          <LayoutGrid className="w-5 h-5 text-white" />
+          <span className="lg:hidden">
+            {isMobileMenuOpen ? (
+              <X className="w-5 h-5 text-white" />
+            ) : (
+              <Menu className="w-5 h-5 text-white" />
+            )}
+          </span>
+          <span className="hidden lg:inline-block">
+            <LayoutGrid className="w-5 h-5 text-white" />
+          </span>
         </button>
 
         {/* Brand & Suite Title */}
-        <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded bg-white text-[#0078D4] flex items-center justify-center font-black text-xs shadow-xs">
+        <div className="flex items-center gap-2">
+          <div className="w-7 h-7 rounded bg-white text-[#0078D4] flex items-center justify-center font-black text-xs shadow-xs shrink-0">
             PF
           </div>
           <div className="flex flex-col">
@@ -50,7 +63,7 @@ export function Header({
         </div>
       </div>
 
-      {/* Center: Global Search Bar */}
+      {/* Center: Global Search Bar (Desktop only) */}
       <div className="flex-1 max-w-xl mx-4 hidden md:block">
         <div className="relative">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-white/70 pointer-events-none" />
@@ -68,11 +81,11 @@ export function Header({
       </div>
 
       {/* Right: Actions, Target Model, Profile */}
-      <div className="flex items-center gap-1 sm:gap-2">
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
         
-        {/* Active Target AI Tool Selector (Copilot / ChatGPT / Gemini) */}
-        <div className="relative flex items-center bg-white/15 hover:bg-white/20 rounded px-2.5 py-1 text-xs transition-colors border border-white/15">
-          <Bot className="w-3.5 h-3.5 mr-1.5 text-white/90" />
+        {/* Active Target AI Tool Selector */}
+        <div className="relative flex items-center bg-white/15 hover:bg-white/20 rounded px-2 py-1 text-xs transition-colors border border-white/15 max-w-[125px] sm:max-w-none">
+          <Bot className="w-3.5 h-3.5 mr-1 text-white/90 shrink-0" />
           <span className="text-white/80 text-[11px] font-normal mr-1 hidden lg:inline">
             Target AI:
           </span>
@@ -80,7 +93,7 @@ export function Header({
             value={preferredToolId}
             onChange={(e) => setPreferredToolId(e.target.value)}
             aria-label="Target AI Tool"
-            className="bg-transparent text-white font-semibold focus:outline-none cursor-pointer text-xs pr-4 appearance-none"
+            className="bg-transparent text-white font-semibold focus:outline-none cursor-pointer text-[11px] sm:text-xs pr-3 appearance-none truncate"
           >
             {AI_TOOLS.map(t => (
               <option key={t.id} value={t.id} className="text-[#242424] bg-white dark:bg-[#201F1E] dark:text-[#F3F2F1]">
@@ -88,7 +101,7 @@ export function Header({
               </option>
             ))}
           </select>
-          <ChevronDown className="w-3 h-3 text-white/80 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" />
+          <ChevronDown className="w-3 h-3 text-white/80 pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2" />
         </div>
 
         {/* Notifications / Activity */}
@@ -103,15 +116,6 @@ export function Header({
           )}
         </button>
 
-        {/* Settings */}
-        <button
-          onClick={onOpenSettings}
-          className="p-1.5 rounded hover:bg-white/10 text-white transition-colors"
-          title="Settings & API Key"
-        >
-          <Settings className="w-4 h-4" />
-        </button>
-
         {/* Theme Toggle (Light / Dark) */}
         <button
           onClick={() => setDarkMode(!darkMode)}
@@ -121,14 +125,23 @@ export function Header({
           {darkMode ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4" />}
         </button>
 
-        {/* User Avatar Circle (Fluent Profile) */}
+        {/* Settings (visible on tablet/desktop, mobile accesses via avatar) */}
+        <button
+          onClick={onOpenSettings}
+          className="hidden sm:inline-flex p-1.5 rounded hover:bg-white/10 text-white transition-colors"
+          title="Settings & API Key"
+        >
+          <Settings className="w-4 h-4" />
+        </button>
+
+        {/* User Avatar Circle */}
         <div
           onClick={onOpenSettings}
-          className="w-8 h-8 rounded-full bg-white text-[#0078D4] flex items-center justify-center font-bold text-xs cursor-pointer ml-1 shadow-xs hover:ring-2 hover:ring-white/50 transition-all relative"
-          title="Signed in as M. M. Sameem (Trainer)"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#0078D4] flex items-center justify-center font-bold text-xs cursor-pointer shadow-xs hover:ring-2 hover:ring-white/50 transition-all relative shrink-0"
+          title="Signed in as M. M. Sameem (Trainer) - Click for Settings"
         >
           MS
-          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#107C10] ring-1 ring-white" />
+          <span className="absolute bottom-0 right-0 w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#107C10] ring-1 ring-white" />
         </div>
 
       </div>

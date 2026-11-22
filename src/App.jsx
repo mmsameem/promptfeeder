@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import confetti from 'canvas-confetti';
 import { 
-  Check, AlertCircle, ArrowRight, ExternalLink 
+  Check, AlertCircle, ArrowRight, ExternalLink,
+  SlidersHorizontal, BookOpen, BarChart3, Bot, Menu
 } from 'lucide-react';
 
 import { Header } from './components/Header';
@@ -43,6 +44,7 @@ export function App() {
   // Navigation view state: 'studio' | 'repository' | 'dashboard' | 'saved' | 'hub' | 'history'
   const [activeView, setActiveView] = useState('studio');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Search query (global & local)
   const [globalSearchQuery, setGlobalSearchQuery] = useState('');
@@ -289,6 +291,8 @@ export function App() {
         searchQuery={globalSearchQuery}
         setSearchQuery={setGlobalSearchQuery}
         historyCount={history.length}
+        onToggleMobileMenu={() => setIsMobileMenuOpen(prev => !prev)}
+        isMobileMenuOpen={isMobileMenuOpen}
       />
 
       {/* Microsoft Fluent CommandBar & Breadcrumbs */}
@@ -309,7 +313,7 @@ export function App() {
       {/* App Body with Collapsible Microsoft Sidebar */}
       <div className="flex flex-1 w-full relative overflow-hidden">
         
-        {/* Modern Collapsible Sidebar */}
+        {/* Modern Collapsible Sidebar / Mobile Drawer */}
         <Sidebar
           activeView={activeView}
           setActiveView={setActiveView}
@@ -318,10 +322,12 @@ export function App() {
           historyCount={history.length}
           savedCount={savedTemplates.length}
           onOpenSettings={() => setIsSettingsOpen(true)}
+          isMobileOpen={isMobileMenuOpen}
+          setIsMobileOpen={setIsMobileMenuOpen}
         />
 
-        {/* Main Workspace Area */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7 space-y-6">
+        {/* Main Workspace Area (with extra bottom padding on mobile for the bottom bar) */}
+        <main className="flex-1 overflow-y-auto p-3 sm:p-5 lg:p-7 space-y-5 sm:space-y-6 pb-20 lg:pb-7">
           
           {/* VIEW 1: PROMPT STUDIO (The core active prompt builder & relayer) */}
           {activeView === 'studio' && (
@@ -546,6 +552,65 @@ export function App() {
         darkMode={darkMode}
         setDarkMode={setDarkMode}
       />
+
+      {/* Mobile Bottom Navigation Bar (Thumb-friendly phone navigation) */}
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 h-14 bg-white dark:bg-[#201F1E] border-t border-[#E1E1E1] dark:border-[#383838] z-30 flex items-center justify-around px-1 shadow-lg select-none">
+        <button
+          onClick={() => setActiveView('studio')}
+          className={`flex flex-col items-center justify-center flex-1 h-full py-1 text-[10px] font-semibold transition-colors ${
+            activeView === 'studio'
+              ? 'text-[#0078D4] dark:text-[#2899F5]'
+              : 'text-[#616161] dark:text-[#A19F9D] hover:text-[#242424]'
+          }`}
+        >
+          <SlidersHorizontal className="w-4 h-4 mb-0.5" />
+          <span>Studio</span>
+        </button>
+
+        <button
+          onClick={() => setActiveView('repository')}
+          className={`flex flex-col items-center justify-center flex-1 h-full py-1 text-[10px] font-semibold transition-colors relative ${
+            activeView === 'repository'
+              ? 'text-[#0078D4] dark:text-[#2899F5]'
+              : 'text-[#616161] dark:text-[#A19F9D] hover:text-[#242424]'
+          }`}
+        >
+          <BookOpen className="w-4 h-4 mb-0.5" />
+          <span>Bank (71)</span>
+        </button>
+
+        <button
+          onClick={() => setActiveView('dashboard')}
+          className={`flex flex-col items-center justify-center flex-1 h-full py-1 text-[10px] font-semibold transition-colors ${
+            activeView === 'dashboard'
+              ? 'text-[#0078D4] dark:text-[#2899F5]'
+              : 'text-[#616161] dark:text-[#A19F9D] hover:text-[#242424]'
+          }`}
+        >
+          <BarChart3 className="w-4 h-4 mb-0.5" />
+          <span>KPIs</span>
+        </button>
+
+        <button
+          onClick={() => setActiveView('hub')}
+          className={`flex flex-col items-center justify-center flex-1 h-full py-1 text-[10px] font-semibold transition-colors ${
+            activeView === 'hub'
+              ? 'text-[#0078D4] dark:text-[#2899F5]'
+              : 'text-[#616161] dark:text-[#A19F9D] hover:text-[#242424]'
+          }`}
+        >
+          <Bot className="w-4 h-4 mb-0.5" />
+          <span>AI Hub</span>
+        </button>
+
+        <button
+          onClick={() => setIsMobileMenuOpen(true)}
+          className="flex flex-col items-center justify-center flex-1 h-full py-1 text-[10px] font-semibold text-[#616161] dark:text-[#A19F9D] hover:text-[#242424] transition-colors"
+        >
+          <Menu className="w-4 h-4 mb-0.5" />
+          <span>Menu</span>
+        </button>
+      </nav>
 
     </div>
   );
