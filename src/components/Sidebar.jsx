@@ -2,7 +2,7 @@ import React from 'react';
 import { 
   SlidersHorizontal, BookOpen, Bookmark, BarChart3, 
   History, Bot, Settings, ChevronLeft, ChevronRight,
-  Sparkles, HelpCircle, Shield, User, X
+  Sparkles, HelpCircle, Shield, User, X, Mail, Phone
 } from 'lucide-react';
 
 export function Sidebar({
@@ -199,12 +199,32 @@ export function Sidebar({
             )}
           </div>
 
-          {/* Platform Curator & Author Badge */}
+          {/* Platform Curator & Contact Badge */}
           {(!isCollapsed || isMobileOpen) && (
-            <div className="px-2 pt-1 pb-0.5 text-[10px] text-[#616161] dark:text-[#A19F9D] leading-tight">
-              <span>Curated by </span>
-              <strong className="text-[#242424] dark:text-[#F3F2F1] font-semibold">M. M. Sameem</strong>
-              <span className="text-[9px] block text-[#0078D4] dark:text-[#2899F5] font-medium">Digital Transformation Trainer</span>
+            <div className="px-2 pt-1 pb-0.5 text-[10px] text-[#616161] dark:text-[#A19F9D] leading-tight space-y-1.5 border-t border-[#E1E1E1]/60 dark:border-[#383838]/60 mt-1">
+              <div>
+                <span>Curated by </span>
+                <strong className="text-[#242424] dark:text-[#F3F2F1] font-semibold">M. M. Sameem</strong>
+                <span className="text-[9px] block text-[#0078D4] dark:text-[#2899F5] font-medium">Digital Transformation Trainer</span>
+              </div>
+              <div className="flex flex-col gap-1 text-[10px] pt-0.5">
+                <a
+                  href="mailto:sameemict@gmail.com"
+                  className="flex items-center gap-1.5 text-[#616161] dark:text-[#A19F9D] hover:text-[#0078D4] dark:hover:text-[#2899F5] transition-colors truncate"
+                  title="Email: sameemict@gmail.com"
+                >
+                  <Mail className="w-3 h-3 text-[#0078D4] shrink-0" />
+                  <span className="truncate font-medium">sameemict@gmail.com</span>
+                </a>
+                <a
+                  href="tel:+94787515159"
+                  className="flex items-center gap-1.5 text-[#616161] dark:text-[#A19F9D] hover:text-[#0078D4] dark:hover:text-[#2899F5] transition-colors"
+                  title="Phone / WhatsApp: +94787515159"
+                >
+                  <Phone className="w-3 h-3 text-[#107C10] shrink-0" />
+                  <span className="font-medium">+94 78 751 5159</span>
+                </a>
+              </div>
             </div>
           )}
 

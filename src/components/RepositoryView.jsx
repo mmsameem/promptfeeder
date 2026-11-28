@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { 
   BookOpen, Search, Filter, ArrowRight, Tag, 
-  Sparkles, Check, ChevronRight, Layers, FileText 
+  Sparkles, Check, ChevronRight, Layers, FileText, Mail, Phone 
 } from 'lucide-react';
 import { DEFAULT_PROMPTS } from '../data/defaultPrompts';
 
@@ -43,6 +43,18 @@ export function RepositoryView({
           <p className="text-xs text-[#616161] dark:text-[#A19F9D] mt-1 max-w-2xl leading-relaxed">
             Curated hands-on training prompts for Sri Lankan educators and professional practitioners by <strong>M. M. Sameem</strong>. Includes 50 core curriculum prompts and 15 interactive HTML/Smart Board game builders.
           </p>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-2 text-[11px] text-[#616161] dark:text-[#A19F9D]">
+            <span className="font-semibold text-[#0078D4] dark:text-[#2899F5]">Trainer Inquiries:</span>
+            <a href="mailto:sameemict@gmail.com" className="flex items-center gap-1 hover:text-[#0078D4] dark:hover:text-[#2899F5] transition-colors font-medium">
+              <Mail className="w-3 h-3 text-[#0078D4]" />
+              <span>sameemict@gmail.com</span>
+            </a>
+            <span className="text-[#A19F9D]">&bull;</span>
+            <a href="tel:+94787515159" className="flex items-center gap-1 hover:text-[#0078D4] dark:hover:text-[#2899F5] transition-colors font-medium">
+              <Phone className="w-3 h-3 text-[#107C10]" />
+              <span>+94 78 751 5159</span>
+            </a>
+          </div>
         </div>
 
         {/* Search */}

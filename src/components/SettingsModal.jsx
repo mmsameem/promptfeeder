@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Settings, KeyRound, ExternalLink, Bot, Check, Info, ShieldCheck, Sun, Moon, User } from 'lucide-react';
+import { X, Settings, KeyRound, ExternalLink, Bot, Check, Info, ShieldCheck, Sun, Moon, User, Mail, Phone } from 'lucide-react';
 import { AI_TOOLS } from '../utils/aiTools';
 
 export function SettingsModal({
@@ -216,6 +216,49 @@ export function SettingsModal({
             <p className="text-[#616161] dark:text-[#A19F9D] leading-relaxed text-[11px]">
               Prompt bank curated & engineered based on the <em>AI Prompt Bank for Teachers</em> and the <em>AI Educator Playbook</em> by <strong>M. M. Sameem</strong> (Teacher & Digital Transformation Trainer). Developed by <strong>MindSoft Tech</strong> using Microsoft Fluent 2 Design principles.
             </p>
+          </div>
+
+          {/* Trainer Contact & Direct Inquiries */}
+          <div className="p-3.5 rounded-[4px] bg-[#EAF4FC]/60 dark:bg-[#1A344D]/40 border border-[#0078D4]/30 space-y-2">
+            <div className="font-bold flex items-center justify-between text-[#0078D4] dark:text-[#2899F5]">
+              <div className="flex items-center gap-1.5">
+                <Mail className="w-4 h-4 text-[#0078D4]" />
+                <span>Trainer Contact & Inquiries</span>
+              </div>
+              <span className="text-[10px] px-2 py-0.5 rounded bg-[#0078D4] text-white font-semibold">
+                Direct Contact
+              </span>
+            </div>
+            <p className="text-[#616161] dark:text-[#A19F9D] text-[11px] leading-relaxed">
+              For teacher training workshops, school programs, consulting, or prompt requests:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5 text-xs">
+              <a
+                href="mailto:sameemict@gmail.com"
+                className="flex items-center gap-2.5 p-2 rounded bg-white dark:bg-[#201F1E] border border-[#E1E1E1] dark:border-[#383838] hover:border-[#0078D4] text-[#242424] dark:text-[#F3F2F1] hover:text-[#0078D4] dark:hover:text-[#2899F5] transition-colors"
+              >
+                <div className="w-6 h-6 rounded bg-[#EAF4FC] dark:bg-[#1A344D] text-[#0078D4] flex items-center justify-center shrink-0">
+                  <Mail className="w-3.5 h-3.5" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[10px] text-[#616161] dark:text-[#A19F9D] block">Email</span>
+                  <span className="font-semibold truncate block">sameemict@gmail.com</span>
+                </div>
+              </a>
+
+              <a
+                href="tel:+94787515159"
+                className="flex items-center gap-2.5 p-2 rounded bg-white dark:bg-[#201F1E] border border-[#E1E1E1] dark:border-[#383838] hover:border-[#0078D4] text-[#242424] dark:text-[#F3F2F1] hover:text-[#0078D4] dark:hover:text-[#2899F5] transition-colors"
+              >
+                <div className="w-6 h-6 rounded bg-[#DFF6DD] dark:bg-[#1C3B2B] text-[#107C10] flex items-center justify-center shrink-0">
+                  <Phone className="w-3.5 h-3.5" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[10px] text-[#616161] dark:text-[#A19F9D] block">Phone / WhatsApp</span>
+                  <span className="font-semibold truncate block">+94 78 751 5159</span>
+                </div>
+              </a>
+            </div>
           </div>
 
         </div>

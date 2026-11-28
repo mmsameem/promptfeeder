@@ -522,14 +522,22 @@ export function App() {
       {/* Footer */}
       <footer className="border-t border-[#E1E1E1] dark:border-[#383838] bg-white dark:bg-[#201F1E] py-2.5 px-4 select-none">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#616161] dark:text-[#A19F9D]">
-          <div>
-            <strong className="text-[#242424] dark:text-[#F3F2F1]">PromptFeeder</strong> &bull; MindSoft Tech-Sameem &bull; Curated by M. M. Sameem
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 justify-center sm:justify-start">
+            <strong className="text-[#242424] dark:text-[#F3F2F1]">PromptFeeder</strong> &bull; MindSoft Tech &bull; Curated by M. M. Sameem
+            <span className="hidden md:inline">&bull;</span>
+            <a href="mailto:sameemict@gmail.com" className="hover:text-[#0078D4] dark:hover:text-[#2899F5] transition-colors">
+              sameemict@gmail.com
+            </a>
+            <span className="hidden md:inline">&bull;</span>
+            <a href="tel:+94787515159" className="hover:text-[#0078D4] dark:hover:text-[#2899F5] transition-colors">
+              +94 78 751 5159
+            </a>
           </div>
           <div className="flex items-center gap-3">
             <button onClick={() => setActiveView('studio')} className="hover:text-[#0078D4]">Studio</button>
             <button onClick={() => setActiveView('repository')} className="hover:text-[#0078D4]">Bank (71)</button>
             <button onClick={() => setActiveView('hub')} className="hover:text-[#0078D4]">AI Models</button>
-            <button onClick={() => setIsSettingsOpen(true)} className="hover:text-[#0078D4]">Settings</button>
+            <button onClick={() => setIsSettingsOpen(true)} className="hover:text-[#0078D4]">Contact & Settings</button>
           </div>
         </div>
       </footer>
