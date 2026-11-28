@@ -31,7 +31,7 @@ export function AiHubView({
 
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-[4px] bg-[#EAF4FC] dark:bg-[#1A344D] text-[#0078D4] text-xs font-semibold border border-[#0078D4]/20 shrink-0">
           <ShieldCheck className="w-4 h-4" />
-          <span>9 Verified AI Providers</span>
+          <span>{AI_TOOLS.length} Verified AI Providers</span>
         </div>
       </div>
 

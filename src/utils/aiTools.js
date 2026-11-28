@@ -199,6 +199,22 @@ export const AI_TOOLS = [
     getUrl: (prompt) => {
       return 'https://app.heygen.com/';
     }
+  },
+  {
+    id: 'googlevids',
+    name: 'Google Vids',
+    provider: 'Google Workspace',
+    badge: 'AI Video Storyboard',
+    accentColor: '#1A73E8',
+    iconText: 'GV',
+    iconBg: 'bg-[#E8F0FE] text-[#1A73E8] dark:bg-[#1C2D4A] dark:text-[#4285F4]',
+    webUrl: 'https://vids.google.com/',
+    supportsDirectQuery: false,
+    description: 'Google Workspace AI video creator for classrooms: auto-generates storyboards, scripts, B-roll, and audio.',
+    pasteTip: 'Paste your prompt into "Help me create a video" in Google Vids.',
+    getUrl: (prompt) => {
+      return 'https://vids.google.com/';
+    }
   }
 ];
 
