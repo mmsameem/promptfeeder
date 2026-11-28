@@ -144,12 +144,12 @@ export const AI_TOOLS = [
     accentColor: '#059669',
     iconText: 'CV',
     iconBg: 'bg-[#ECFDF5] text-[#059669] dark:bg-[#133529] dark:text-[#34D399]',
-    webUrl: 'https://www.canva.com/magic-studio/',
+    webUrl: 'https://www.canva.com/',
     supportsDirectQuery: false,
     description: 'Generates classroom printables, student worksheets, and infographics.',
-    pasteTip: 'Paste into Canva Magic Studio.',
+    pasteTip: 'Paste into Canva search or design prompt.',
     getUrl: (prompt) => {
-      return 'https://www.canva.com/magic-studio/';
+      return 'https://www.canva.com/';
     }
   }
 ];
