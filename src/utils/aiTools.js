@@ -151,6 +151,54 @@ export const AI_TOOLS = [
     getUrl: (prompt) => {
       return 'https://www.canva.com/';
     }
+  },
+  {
+    id: 'notebooklm',
+    name: 'NotebookLM',
+    provider: 'Google',
+    badge: 'Audio & Study',
+    accentColor: '#1A73E8',
+    iconText: 'NL',
+    iconBg: 'bg-[#E8F0FE] text-[#1A73E8] dark:bg-[#1C2D4A] dark:text-[#4285F4]',
+    webUrl: 'https://notebooklm.google.com/',
+    supportsDirectQuery: false,
+    description: 'Generates conversational Audio Overviews (podcasts), study guides, and FAQs from source text.',
+    pasteTip: 'Paste or upload your formatted prompt into a Notebook in NotebookLM.',
+    getUrl: (prompt) => {
+      return 'https://notebooklm.google.com/';
+    }
+  },
+  {
+    id: 'invideo',
+    name: 'InVideo AI',
+    provider: 'InVideo',
+    badge: 'Prompt-to-Video',
+    accentColor: '#2563EB',
+    iconText: 'IV',
+    iconBg: 'bg-[#EFF6FF] text-[#2563EB] dark:bg-[#1E293B] dark:text-[#60A5FA]',
+    webUrl: 'https://ai.invideo.io/',
+    supportsDirectQuery: false,
+    description: 'Generates complete narrated educational videos with B-roll footage, subtitles, and music from prompts.',
+    pasteTip: 'Paste your prompt into InVideo AI prompt box and click Generate.',
+    getUrl: (prompt) => {
+      return 'https://ai.invideo.io/';
+    }
+  },
+  {
+    id: 'heygen',
+    name: 'HeyGen AI',
+    provider: 'HeyGen',
+    badge: 'Teacher Avatars',
+    accentColor: '#9333EA',
+    iconText: 'HG',
+    iconBg: 'bg-[#FAF5FF] text-[#9333EA] dark:bg-[#3B174D] dark:text-[#C084FC]',
+    webUrl: 'https://app.heygen.com/',
+    supportsDirectQuery: false,
+    description: 'Produces lifelike AI teacher avatar videos delivering lesson scripts with natural gestures and speech.',
+    pasteTip: 'Create a video and paste your script into the Avatar speech box in HeyGen.',
+    getUrl: (prompt) => {
+      return 'https://app.heygen.com/';
+    }
   }
 ];
 

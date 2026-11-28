@@ -535,7 +535,7 @@ export function App() {
           </div>
           <div className="flex items-center gap-3">
             <button onClick={() => setActiveView('studio')} className="hover:text-[#0078D4]">Studio</button>
-            <button onClick={() => setActiveView('repository')} className="hover:text-[#0078D4]">Bank (71)</button>
+            <button onClick={() => setActiveView('repository')} className="hover:text-[#0078D4]">Bank ({DEFAULT_PROMPTS.length})</button>
             <button onClick={() => setActiveView('hub')} className="hover:text-[#0078D4]">AI Models</button>
             <button onClick={() => setIsSettingsOpen(true)} className="hover:text-[#0078D4]">Contact & Settings</button>
           </div>
@@ -600,7 +600,7 @@ export function App() {
           }`}
         >
           <BookOpen className="w-4 h-4 mb-0.5" />
-          <span>Bank (71)</span>
+          <span>Bank ({DEFAULT_PROMPTS.length})</span>
         </button>
 
         <button

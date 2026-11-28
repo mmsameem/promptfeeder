@@ -3,6 +3,7 @@ import {
   Sparkles, RotateCcw, Copy, Send, ExternalLink, 
   Bookmark, Play, Plus, ChevronRight, CheckCheck, Check
 } from 'lucide-react';
+import { DEFAULT_PROMPTS } from '../data/defaultPrompts';
 
 export function CommandBar({
   activeView,
@@ -19,7 +20,7 @@ export function CommandBar({
 }) {
   const viewLabel = 
     activeView === 'studio' ? 'Prompt Studio' :
-    activeView === 'repository' ? 'Prompt Bank (71)' :
+    activeView === 'repository' ? `Prompt Bank (${DEFAULT_PROMPTS.length})` :
     activeView === 'dashboard' ? 'KPI Dashboard' :
     activeView === 'saved' ? 'Saved Templates' :
     activeView === 'hub' ? 'AI Relay Hub' : 'Audit History';

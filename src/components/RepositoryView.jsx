@@ -38,7 +38,7 @@ export function RepositoryView({
         <div>
           <h2 className="text-lg font-bold text-[#242424] dark:text-[#F3F2F1] flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-[#0078D4]" />
-            <span>AI Prompt Bank Repository (71 Model Prompts)</span>
+            <span>AI Prompt Bank Repository ({DEFAULT_PROMPTS.length} Model Prompts)</span>
           </h2>
           <p className="text-xs text-[#616161] dark:text-[#A19F9D] mt-1 max-w-2xl leading-relaxed">
             Curated hands-on training prompts for Sri Lankan educators and professional practitioners by <strong>M. M. Sameem</strong>. Includes 50 core curriculum prompts and 15 interactive HTML/Smart Board game builders.

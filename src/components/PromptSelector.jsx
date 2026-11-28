@@ -271,7 +271,7 @@ export function PromptSelector({
         </div>
       )}
 
-      {/* TAB 2: PROMPT BANK (71 BUILT-IN PROMPTS) */}
+      {/* TAB 2: PROMPT BANK (BUILT-IN PROMPTS) */}
       {activeTab === 'bank' && (
         <div className="p-4 flex flex-col flex-1 gap-3 overflow-hidden">
           
@@ -282,7 +282,7 @@ export function PromptSelector({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search 71 prompts (e.g. lesson plan, quiz, HTML game)..."
+              placeholder={`Search ${DEFAULT_PROMPTS.length} prompts (e.g. video script, lesson plan, quiz, HTML game)...`}
               className="w-full h-9 pl-9 pr-3 text-xs rounded-[4px] border border-[#E1E1E1] dark:border-[#383838] bg-white dark:bg-[#201F1E] text-[#242424] dark:text-[#F3F2F1] placeholder:text-[#616161] focus:outline-none focus:border-[#0078D4] focus:ring-1 focus:ring-[#0078D4]"
             />
           </div>

@@ -4,6 +4,8 @@ import {
   History, Bot, Settings, ChevronLeft, ChevronRight,
   Sparkles, HelpCircle, Shield, User, X, Mail, Phone
 } from 'lucide-react';
+import { DEFAULT_PROMPTS } from '../data/defaultPrompts';
+import { AI_TOOLS } from '../utils/aiTools';
 
 export function Sidebar({
   activeView,
@@ -29,7 +31,7 @@ export function Sidebar({
       id: 'repository',
       label: 'Prompt Bank',
       icon: BookOpen,
-      badge: '71'
+      badge: String(DEFAULT_PROMPTS.length)
     },
     {
       id: 'dashboard',
@@ -46,7 +48,7 @@ export function Sidebar({
       id: 'hub',
       label: 'AI Relay Hub',
       icon: Bot,
-      badge: '9 Tools'
+      badge: `${AI_TOOLS.length} Tools`
     },
     {
       id: 'history',

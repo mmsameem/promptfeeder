@@ -927,5 +927,94 @@ export const DEFAULT_PROMPTS = [
     "variables": [
       "document or transcript text"
     ]
+  },
+  {
+    "id": 104,
+    "title": "Concept Explainer Video Script & Scene Storyboard",
+    "category": "Educational Video & Multimedia Creation",
+    "useWhen": "Creating a complete educational video script with narration, scene descriptions, on-screen text, and B-roll cues for InVideo, Canva, or YouTube.",
+    "trainerTip": "Recommend teachers paste the generated narration directly into InVideo AI or Canva Video editor.",
+    "corePrompt": "Act as an expert educational video producer and instructional designer.\nCreate a complete, timed educational video script and visual storyboard for a [duration]-minute video on [topic] designed for [grade] [subject] students in [language] medium.\n\nVisual Style: [visual style: e.g. Whiteboard animation, Real-world documentary, Dynamic motion graphics]\nNarrator Voice: [narrator tone: e.g. Enthusiastic teacher, Calm mentor, Curious peer]\nCore Learning Takeaway: [core takeaway or concept to master]\n\nDeliver the response in this exact structured format ready for video editing or an AI video generator:\n\n1. Video Overview:\n- Title: Catchy curiosity-driven title\n- Hook (first 5 seconds): Surprising real-world question or visual problem\n- Core takeaway: The one principle learners must remember\n\n2. Scene-by-Scene Storyboard Table:\n- Scene # & Timecode (e.g. 0:00 - 0:25)\n- Visual & B-Roll Description (what appears on screen, camera movement, diagrams)\n- On-Screen Text & Keywords (pop-up labels, equations, vocabulary callouts)\n- Spoken Narration Script (word-for-word voiceover script at an easy-to-follow pace)\n- Sound Effects & Background Music mood\n\n3. Review & Pause-Point Check (final 30 seconds):\n- 2 quick pause-and-think check questions for students\n- Call to action (prompt to take notes or do an activity)\n\n4. One-Paragraph Prompt for InVideo AI / HeyGen:\nA condensed single-paragraph prompt summarizing scenes, visual tone, and voice style ready to copy-paste directly into InVideo AI.",
+    "variables": [
+      "duration",
+      "topic",
+      "grade",
+      "subject",
+      "language",
+      "visual style: e.g. Whiteboard animation, Real-world documentary, Dynamic motion graphics",
+      "narrator tone: e.g. Enthusiastic teacher, Calm mentor, Curious peer",
+      "core takeaway or concept to master"
+    ]
+  },
+  {
+    "id": 105,
+    "title": "InVideo AI Direct Educational Prompt (60-Sec Micro-Lesson)",
+    "category": "Educational Video & Multimedia Creation",
+    "useWhen": "Generating an automated video in InVideo AI with synchronized voiceover, stock footage, and kinetic subtitles.",
+    "trainerTip": "Copy the output directly into ai.invideo.io to generate a full video with automated B-roll.",
+    "corePrompt": "Act as an AI video prompt engineer specializing in educational micro-learning.\nGenerate an optimized, direct InVideo AI prompt to create an engaging [duration]-second educational video about [topic] for [grade] [subject] learners in [language] medium.\n\nVisual Theme: [visual theme: e.g. High-energy science documentary, Clean minimalist graphic, Classroom animation]\nVoiceover Style: [voiceover style: e.g. Warm British female teacher, Energetic American male educator, Clear bilingual narrator]\nKey Lesson Focus: [key concept to explain]\n\nOutput format:\nProvide a single, comprehensive prompt paragraph crafted specifically for InVideo AI's prompt box:\n- Directive: \"Create a [duration]-second educational video explaining [topic]...\"\n- Visual pacing, B-roll stock footage instructions, and transitions\n- Voiceover gender, accent, tone, and pacing (e.g. 130 words per minute)\n- On-screen caption styling and keyword highlighting\n- Background music genre and volume level (subtle, uplifting)\n\nFollowed by 3 suggested YouTube Shorts/TikTok titles and 5 curriculum hashtags.",
+    "variables": [
+      "duration",
+      "topic",
+      "grade",
+      "subject",
+      "language",
+      "visual theme: e.g. High-energy science documentary, Clean minimalist graphic, Classroom animation",
+      "voiceover style: e.g. Warm British female teacher, Energetic American male educator, Clear bilingual narrator",
+      "key concept to explain"
+    ]
+  },
+  {
+    "id": 106,
+    "title": "AI Teacher Avatar Micro-Lecture Script (HeyGen / Synthesia)",
+    "category": "Educational Video & Multimedia Creation",
+    "useWhen": "Generating a talking-head AI teacher video lecture with natural gesture markers, clear pacing, and concept checks.",
+    "trainerTip": "Paste into HeyGen or Synthesia. The bracketed cues indicate gestures for the digital avatar.",
+    "corePrompt": "Act as an instructional designer creating a script for a digital AI Teacher Avatar in HeyGen or Synthesia.\nWrite a natural, conversational video lecture script for a [duration]-minute lesson on [topic] designed for [grade] [subject] in [language] medium.\n\nTeacher Persona: [teacher persona: e.g. Encouraging, highly knowledgeable, relatable]\nKey Misconception to Clarify: [common student mistake or misconception]\nLesson Objective: [lesson objective]\n\nScript Structure:\n1. Hook & Warm Welcome (0:00 - 0:30): Greet the class, ask a thought-provoking challenge question. [smile warmly, gesture to camera]\n2. Concept Breakdown with Everyday Analogy (0:30 - 2:00): Explain the core idea using an everyday analogy familiar to learners. [gesture with hands, pause for emphasis]\n3. Step-by-Step Worked Example (2:00 - 3:30): Walk through a problem or case study with clear step-by-step reasoning. [point to screen graphic]\n4. Common Trap to Avoid (3:30 - 4:15): Highlight what learners typically get wrong and how to check work.\n5. Summary & Action Challenge (4:15 - 5:00): Summarize the key rule and give an immediate notebook task.\n\nInclude explicit avatar gesture notes in brackets like [smiles], [pauses 1 second], [points to diagram on right].",
+    "variables": [
+      "duration",
+      "topic",
+      "grade",
+      "subject",
+      "language",
+      "teacher persona: e.g. Encouraging, highly knowledgeable, relatable",
+      "common student mistake or misconception",
+      "lesson objective"
+    ]
+  },
+  {
+    "id": 107,
+    "title": "NotebookLM Source Document & Audio Overview Brief",
+    "category": "Educational Video & Multimedia Creation",
+    "useWhen": "Formatting lesson content or textbook extracts into Google NotebookLM to generate conversational Audio Overviews (podcasts) and interactive study guides.",
+    "trainerTip": "Upload the resulting formatted text into NotebookLM and click 'Generate Audio Overview' to create a 2-host podcast discussion.",
+    "corePrompt": "Act as an expert curriculum curator preparing source text for Google NotebookLM.\nFormat and enrich the following notes on [topic] for [grade] [subject] into an optimized primary source document to generate a high-yield Audio Overview (conversational podcast) and study guide.\n\nRaw Lesson Notes / Syllabus Extract:\n[syllabus extract or notes]\n\nTarget Discussion Tone: [podcast tone: e.g. Dynamic intellectual debate between two teachers, Engaging science podcast, High-school exam revision]\nLanguage Medium: [language]\nCore Questions to Address: [key questions the AI podcast hosts should debate]\n\nProvide the output in 3 clean markdown sections ready to copy-paste into NotebookLM:\n1. Executive Context & Study Guide Brief: Overview of grade level, curriculum competencies, and target learning outcomes.\n2. Deep-Dive Curriculum Content: Explicit definitions, historical/scientific context, step-by-step mechanisms, and real-world Sri Lankan or global applications.\n3. Provocative Discussion Prompts: 5 deep-dive questions, counter-intuitive facts, and debate angles that will prompt the NotebookLM AI hosts to have a rich, natural conversation.",
+    "variables": [
+      "topic",
+      "grade",
+      "subject",
+      "syllabus extract or notes",
+      "podcast tone: e.g. Dynamic intellectual debate between two teachers, Engaging science podcast, High-school exam revision",
+      "language",
+      "key questions the AI podcast hosts should debate"
+    ]
+  },
+  {
+    "id": 108,
+    "title": "Flipped Classroom 5-Minute Video with Interactive Checks",
+    "category": "Educational Video & Multimedia Creation",
+    "useWhen": "Creating a pre-class video for students to watch before class with embedded pause-and-solve check questions.",
+    "trainerTip": "Use in Edpuzzle or YouTube with embedded multiple-choice checkpoint questions.",
+    "corePrompt": "Act as a flipped classroom pioneer.\nDevelop an engaging [duration]-minute pre-lesson video script on [topic] for [grade] [subject] learners in [language] medium.\n\nPrerequisite Knowledge: [what students already know]\nNew Core Concept: [new skill or concept to introduce]\nNext Day Classroom Workshop Activity: [tomorrow's in-class active workshop]\n\nStructure:\n1. The \"Why This Matters\" Teaser (1 Minute): Connect the concept to a real-world scenario or mystery.\n2. Core Concept in 3 Simple Steps (2.5 Minutes): Clear visuals, key vocabulary highlighted, and step-by-step explanation.\n3. Embedded Video Pause-Point (30 Seconds): \"Pause the video right now. Take out your notebook and solve this challenge before continuing.\"\n4. Solution Reveal & Common Mistake Analysis (45 Seconds): Show how to solve it and address common pitfalls.\n5. Tomorrow's Classroom Mission (15 Seconds): Tell students what notes to bring for tomorrow's interactive team activity.",
+    "variables": [
+      "duration",
+      "topic",
+      "grade",
+      "subject",
+      "language",
+      "what students already know",
+      "new skill or concept to introduce",
+      "tomorrow's in-class active workshop"
+    ]
   }
 ];
