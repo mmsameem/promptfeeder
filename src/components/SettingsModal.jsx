@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Settings, KeyRound, ExternalLink, Bot, Check, Info, ShieldCheck, Sun, Moon } from 'lucide-react';
+import { X, Settings, KeyRound, ExternalLink, Bot, Check, Info, ShieldCheck, Sun, Moon, User } from 'lucide-react';
 import { AI_TOOLS } from '../utils/aiTools';
 
 export function SettingsModal({
@@ -10,16 +10,36 @@ export function SettingsModal({
   preferredToolId,
   setPreferredToolId,
   darkMode,
-  setDarkMode
+  setDarkMode,
+  userName = 'Educator',
+  setUserName,
+  userRole = 'Active Session',
+  setUserRole
 }) {
   const [localKey, setLocalKey] = useState(apiKey || '');
+  const [localUserName, setLocalUserName] = useState(userName || 'Educator');
+  const [localUserRole, setLocalUserRole] = useState(userRole || 'Active Session');
   const [saved, setSaved] = useState(false);
 
   if (!isOpen) return null;
 
   const handleSave = () => {
+    // Save API Key
     setApiKey(localKey.trim());
     localStorage.setItem('prompt_feeder_gemini_key', localKey.trim());
+
+    // Save User Profile
+    if (setUserName) {
+      const cleanName = localUserName.trim() || 'Educator';
+      setUserName(cleanName);
+      localStorage.setItem('prompt_feeder_user_name', cleanName);
+    }
+    if (setUserRole) {
+      const cleanRole = localUserRole.trim() || 'Active Session';
+      setUserRole(cleanRole);
+      localStorage.setItem('prompt_feeder_user_role', cleanRole);
+    }
+
     setSaved(true);
     setTimeout(() => {
       setSaved(false);
@@ -36,7 +56,7 @@ export function SettingsModal({
           <div className="flex items-center gap-2">
             <Settings className="w-4 h-4 text-[#0078D4]" />
             <h3 className="font-bold text-sm text-[#242424] dark:text-[#F3F2F1]">
-              Settings & Configuration
+              Settings & Workspace Configuration
             </h3>
           </div>
           <button
@@ -50,8 +70,45 @@ export function SettingsModal({
         {/* Modal Body */}
         <div className="p-5 flex-1 overflow-y-auto space-y-4 text-xs">
           
-          {/* Default Tool Selection */}
+          {/* User Workspace Profile */}
           <div className="space-y-1.5">
+            <label className="font-bold text-[#242424] dark:text-[#F3F2F1] flex items-center gap-1.5">
+              <User className="w-4 h-4 text-[#0078D4]" />
+              <span>User Profile (Your Workspace)</span>
+            </label>
+            <p className="text-[#616161] dark:text-[#A19F9D]">
+              Customize your profile name and designation. Stored locally in your browser session.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <div>
+                <span className="text-[11px] font-semibold text-[#616161] dark:text-[#A19F9D] block mb-1">
+                  Your Display Name:
+                </span>
+                <input
+                  type="text"
+                  value={localUserName}
+                  onChange={(e) => setLocalUserName(e.target.value)}
+                  placeholder="e.g. Educator, Teacher John, Researcher"
+                  className="w-full h-9 px-3 rounded-[4px] border border-[#E1E1E1] dark:border-[#383838] bg-white dark:bg-[#201F1E] text-[#242424] dark:text-[#F3F2F1] focus:outline-none focus:border-[#0078D4] focus:ring-1 focus:ring-[#0078D4] font-medium"
+                />
+              </div>
+              <div>
+                <span className="text-[11px] font-semibold text-[#616161] dark:text-[#A19F9D] block mb-1">
+                  Role / Organization:
+                </span>
+                <input
+                  type="text"
+                  value={localUserRole}
+                  onChange={(e) => setLocalUserRole(e.target.value)}
+                  placeholder="e.g. Science Educator, Active Session, Trainer"
+                  className="w-full h-9 px-3 rounded-[4px] border border-[#E1E1E1] dark:border-[#383838] bg-white dark:bg-[#201F1E] text-[#242424] dark:text-[#F3F2F1] focus:outline-none focus:border-[#0078D4] focus:ring-1 focus:ring-[#0078D4] font-medium"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Default Tool Selection */}
+          <div className="space-y-1.5 pt-3 border-t border-[#E1E1E1] dark:border-[#383838]">
             <label className="font-bold text-[#242424] dark:text-[#F3F2F1] flex items-center gap-1.5">
               <Bot className="w-4 h-4 text-[#0078D4]" />
               <span>Default Target AI Dispatcher</span>
@@ -154,10 +211,10 @@ export function SettingsModal({
           <div className="p-3.5 rounded-[4px] bg-[#FAFAFA] dark:bg-[#201F1E] border border-[#E1E1E1] dark:border-[#383838] space-y-1">
             <div className="font-bold flex items-center gap-1.5 text-[#0078D4] dark:text-[#2899F5]">
               <Info className="w-4 h-4" />
-              <span>Institutional Framework & Credits</span>
+              <span>Author Credits & Institutional Framework</span>
             </div>
             <p className="text-[#616161] dark:text-[#A19F9D] leading-relaxed text-[11px]">
-              Engineered based on the <em>AI Prompt Bank for Teachers</em> and the <em>AI Educator Playbook</em> by <strong>M. M. Sameem</strong> (Teacher & Digital Transformation Trainer). Designed with Microsoft Fluent 2 Design principles.
+              Prompt bank curated & engineered based on the <em>AI Prompt Bank for Teachers</em> and the <em>AI Educator Playbook</em> by <strong>M. M. Sameem</strong> (Teacher & Digital Transformation Trainer). Developed by <strong>MindSoft Tech</strong> using Microsoft Fluent 2 Design principles.
             </p>
           </div>
 

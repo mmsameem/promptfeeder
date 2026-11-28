@@ -88,6 +88,14 @@ export function App() {
     return localStorage.getItem('prompt_feeder_gemini_key') || '';
   });
 
+  // User Profile Workspace State (Local to user session)
+  const [userName, setUserName] = useState(() => {
+    return localStorage.getItem('prompt_feeder_user_name') || 'Educator';
+  });
+  const [userRole, setUserRole] = useState(() => {
+    return localStorage.getItem('prompt_feeder_user_role') || 'Active Session';
+  });
+
   // Modals state
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -293,6 +301,8 @@ export function App() {
         historyCount={history.length}
         onToggleMobileMenu={() => setIsMobileMenuOpen(prev => !prev)}
         isMobileMenuOpen={isMobileMenuOpen}
+        userName={userName}
+        userRole={userRole}
       />
 
       {/* Microsoft Fluent CommandBar & Breadcrumbs */}
@@ -324,6 +334,8 @@ export function App() {
           onOpenSettings={() => setIsSettingsOpen(true)}
           isMobileOpen={isMobileMenuOpen}
           setIsMobileOpen={setIsMobileMenuOpen}
+          userName={userName}
+          userRole={userRole}
         />
 
         {/* Main Workspace Area (with extra bottom padding on mobile for the bottom bar) */}
@@ -551,6 +563,10 @@ export function App() {
         setPreferredToolId={setPreferredToolId}
         darkMode={darkMode}
         setDarkMode={setDarkMode}
+        userName={userName}
+        setUserName={setUserName}
+        userRole={userRole}
+        setUserRole={setUserRole}
       />
 
       {/* Mobile Bottom Navigation Bar (Thumb-friendly phone navigation) */}

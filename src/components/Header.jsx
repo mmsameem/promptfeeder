@@ -1,7 +1,7 @@
 import React from 'react';
 import { 
   LayoutGrid, Menu, X, Search, Bell, Settings, HelpCircle, 
-  Moon, Sun, ChevronDown, Bot, Sparkles, Check
+  Moon, Sun, ChevronDown, Bot, Sparkles, Check, User
 } from 'lucide-react';
 import { AI_TOOLS } from '../utils/aiTools';
 
@@ -16,7 +16,9 @@ export function Header({
   setSearchQuery,
   historyCount = 0,
   onToggleMobileMenu,
-  isMobileMenuOpen = false
+  isMobileMenuOpen = false,
+  userName = 'Educator',
+  userRole = 'Active Session'
 }) {
   const currentTool = AI_TOOLS.find(t => t.id === preferredToolId) || AI_TOOLS[0];
 
@@ -134,13 +136,13 @@ export function Header({
           <Settings className="w-4 h-4" />
         </button>
 
-        {/* User Avatar Circle */}
+        {/* User Workspace Avatar Circle */}
         <div
           onClick={onOpenSettings}
           className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#0078D4] flex items-center justify-center font-bold text-xs cursor-pointer shadow-xs hover:ring-2 hover:ring-white/50 transition-all relative shrink-0"
-          title="Signed in as M. M. Sameem (Trainer) - Click for Settings"
+          title={`Active Workspace: ${userName} (${userRole}) - Click for Settings`}
         >
-          MS
+          <User className="w-4 h-4 text-[#0078D4]" />
           <span className="absolute bottom-0 right-0 w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#107C10] ring-1 ring-white" />
         </div>
 
